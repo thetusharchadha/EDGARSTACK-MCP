@@ -8,6 +8,8 @@
   <a href="https://edgarstack.com/beta?utm_source=github&utm_medium=readme&utm_campaign=edgarstack_mcp"><b>Get a free beta key</b></a> ·
   <a href="https://edgarstack.com/docs?utm_source=github&utm_medium=readme">Docs</a> ·
   <a href="https://edgarstack.com/methodology?utm_source=github&utm_medium=readme#accuracy">Accuracy check</a> ·
+  <a href="https://claude.ai/directory/connectors/edgarstack">Claude directory</a> ·
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af851a9ebe88191b7c42519c11f728a">ChatGPT directory</a> ·
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=edgarstack">MCP Registry</a> ·
   <a href="https://mcp.so/server/edgarstack">mcp.so</a> ·
   <a href="https://glama.ai/mcp/connectors/com.edgarstack/edgar-stack">Glama</a>
@@ -35,22 +37,28 @@ One prompt in Claude → a 16-sheet Excel model of Apple, built from its 10-K fi
 
 ## Quick start
 
-Server URL (OAuth sign-in with your beta key):
+In Claude and ChatGPT, add EdgarStack from the directory. In other apps, use the server URL:
 
 ```text
 https://edgarstack.com/mcp
 ```
 
+When your app opens the EdgarStack sign-in page, enter your account email, then the 6-digit code we email you. You type the code on edgarstack.com, never in the chat. Your API key also works on that page.
+
 <details open>
 <summary><b>Claude</b> (web and desktop, paid plans)</summary>
 
-Settings → Connectors → **Add custom connector** → paste the URL → Connect, and sign in with your beta key.
+Open [EdgarStack in the Claude directory](https://claude.ai/directory/connectors/edgarstack), choose **Connect** and sign in.
+
+To add it by hand instead: Settings → Connectors → **Add custom connector** → paste the server URL → Connect.
 </details>
 
 <details>
-<summary><b>ChatGPT</b> (Developer mode)</summary>
+<summary><b>ChatGPT</b></summary>
 
-Turn on Developer mode in Settings → Apps, add a custom MCP server with the URL, and sign in with your beta key. Availability depends on your ChatGPT plan.
+Open [EdgarStack in the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6af851a9ebe88191b7c42519c11f728a), add it and sign in. Availability depends on your ChatGPT plan and workspace settings.
+
+To add it by hand instead, turn on Developer mode, add a custom MCP server with the server URL, and choose OAuth if asked.
 </details>
 
 <details>
@@ -59,6 +67,8 @@ Turn on Developer mode in Settings → Apps, add a custom MCP server with the UR
 ```bash
 claude mcp add --transport http edgarstack https://edgarstack.com/mcp
 ```
+
+Then run `/mcp` in Claude Code to sign in.
 </details>
 
 <details>
@@ -156,13 +166,18 @@ More to try:
 | Area | Tools |
 |---|---|
 | Financial statements | `get_financials`, `get_segment_breakdown`, `company_snapshot`, `compute_ratios`, `assess_financial_data_quality` |
-| Analysis | `analyze_capital_allocation`, `analyze_earnings_quality`, `management_guidance_tracker`, `off_balance_sheet` |
-| Comparison and screening | `peer_compare`, `screen_companies` |
+| Analysis | `analyze_capital_allocation`, `analyze_earnings_quality`, `management_guidance_tracker`, `off_balance_sheet`, `get_market_risk_sensitivity` |
+| Comparison and screening | `peer_compare`, `peer_comparison_excel` (Excel workbook), `screen_companies` |
 | Filings | `lookup_company`, `list_recent_filings`, `get_filing_section`, `diff_filing_sections`, `get_earnings_release`, `full_text_search` |
 | Market and ownership | `get_market_multiples`, `get_price_history`, `get_insider_activity`, `institutional_ownership` |
 | Output | `build_financial_model` (Excel with live formulas), `build_report_pack`, `build_research_report`, `manage_watchlist` |
 
-25 tools; 24 are read-only and `manage_watchlist` saves your own watchlist.
+27 tools; 26 are read-only and `manage_watchlist` saves your own watchlist.
+
+## Coverage
+
+- **US companies that file 10-K and 10-Q reports:** annual and quarterly figures.
+- **Foreign companies that file 20-F or 40-F reports:** annual figures only, in the currency they filed, or in US dollars on request.
 
 ## How accurate is it?
 
